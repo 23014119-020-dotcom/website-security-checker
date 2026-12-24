@@ -98,3 +98,7 @@ that cookie values never appear in a report, and that a hostile header cannot pu
 ## How it was built
 
 Built with help from an AI assistant (Claude).
+
+## Copyright
+
+Copyright 2026 Muhammad Qasim Imtiaz. All rights reserved.
