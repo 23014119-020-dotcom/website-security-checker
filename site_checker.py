@@ -17,6 +17,7 @@ import re
 import socket
 import ssl
 import sys
+import warnings
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlsplit
@@ -83,7 +84,9 @@ def supports_tls(host, port, version, proxy=None):
     try:
         # Modern OpenSSL hides old versions. Level 0 lets us offer them.
         context.set_ciphers("ALL:@SECLEVEL=0")
-        context.minimum_version = context.maximum_version = version
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)  # asking is the point
+            context.minimum_version = context.maximum_version = version
     except (ValueError, ssl.SSLError):
         return None
     try:

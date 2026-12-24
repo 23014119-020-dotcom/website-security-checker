@@ -82,6 +82,8 @@ If something could not be tested, the report says so. It is never counted as a p
 - It reads one page, the home page. Other pages can send different headers and cookies.
 - Severity is a fixed guess for each check. A real tester adjusts it to the site.
 - It checks which old TLS versions are accepted, but not every cipher.
+- With `--proxy`, the http redirect is not tested. If the proxy opens the encryption, as Burp does,
+  the certificate and TLS results describe the proxy and not the site.
 
 ## Tests
 
